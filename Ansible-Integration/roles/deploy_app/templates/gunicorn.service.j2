@@ -1,0 +1,14 @@
+[Unit]
+Description=gunicorn for FinTrack
+After=network.target
+
+[Service]
+User={{ app_user }}
+Group={{ app_group }}
+WorkingDirectory={{ current_path }}
+Environment="PATH={{ venv_path }}/bin"
+ExecStart={{ venv_path }}/bin/python3 -m gunicorn --workers {{ gunicorn_workers }} --bind {{ bind_address }} "app:app"
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
